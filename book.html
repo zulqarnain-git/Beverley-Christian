@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - Beverley - Children's Book Author</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=Kalam:wght@700&family=Luckiest+Guy&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* 
+        ====================================================================
+        ============== HEADER, FOOTER & BASE STYLES ========================
+        ====================================================================
+        */
+        :root {
+            --primary-green: #2F5D4C;
+            --light-green-hover: #4A7C6A;
+            --soft-white: #F9F9F9;
+            --neutral-gray: #E8E8E8;
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --accent-gold-start: #FFD84C;
+            --accent-gold-end: #F7C948;
+            --button-shadow-color: rgba(255, 216, 76, 0.4);
+            --navbar-shadow: rgba(0, 0, 0, 0.08);
+            --fresh-green-light: #6EBE5A;
+            --fresh-green-medium: #3A8E47;
+            --fresh-green-dark: #009E60;
+            --sky-blue: #87CEEB;
+            --golden-yellow: #FFD700;
+            --footer-bg: #2F5D4C;
+            --hover-color: #FFD84C;
+            --text-primary: #ffffff;
+            --text-secondary: #cdd3e0;
+            --text-muted: #a9b1c2;
+            --book-teal: #2F5D4C;
+            --book-teal-light: #4A7C6A;
+            --book-gold: #FFD84C;
+            --book-blue: #87CEEB;
+            --color-hero-background: #2F5D4C;
+            --color-white: #ffffff;
+            --font-heading: 'Magic Summer', cursive;
+            --palette-teal: #2F5D4C;
+            --palette-teal-hover: #163328;
+            --palette-black: #000000;
+            --font-heading-script: 'Magic Summer', cursive;
+            --color-background-magical: #2f5d4c;
+            --color-wave-fill: #ffffff;
+            --color-glow-light: rgba(220, 240, 230, 0.7);
+            --color-glow-dark: rgba(220, 240, 230, 0.3);
+            --color-illustrator-teal: #16a085;
+            --font-illustrator-name: 'Kalam', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-white);
+            line-height: 1.6;
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styling - Same as About page */
+        .main-header {
+            background-color: var(--primary-green);
+            padding: 12px 0;
+            color: var(--text-light);
+            box-shadow: 0 3px 10px var(--navbar-shadow);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 60px;
+        }
+
+        .logo { text-decoration: none; color: var(--text-light); display: flex; align-items: center; padding: 0; letter-spacing: 0.5px; }
+        .logo-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-right: 12px; flex-shrink: 0; position: relative; }
+        .book-shape { width: 36px; height: 44px; background: linear-gradient(135deg, var(--fresh-green-light) 0%, var(--fresh-green-medium) 100%); border-radius: 6px 10px 10px 6px; position: relative; box-shadow: 0 3px 8px rgba(110, 190, 90, 0.3); }
+        .book-spine { width: 6px; height: 44px; background: linear-gradient(135deg, var(--fresh-green-dark) 0%, #008050 100%); position: absolute; left: 0; border-radius: 6px 0 0 6px; }
+        .logo-star { position: absolute; width: 0; height: 0; border-right: 8px solid transparent; border-bottom: 6px solid var(--golden-yellow); border-left: 8px solid transparent; transform: rotate(35deg); top: 8px; left: 14px; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.5)); }
+        .logo-star:before, .logo-star:after { content: ''; position: absolute; width: 0; height: 0; border-right: 8px solid transparent; border-bottom: 6px solid var(--golden-yellow); border-left: 8px solid transparent; top: -3px; left: -8px; }
+        .logo-star:before { transform: rotate(-70deg); }
+        .logo-star:after { transform: rotate(70deg); }
+        .sparkle { position: absolute; background: #fff; border-radius: 50%; animation: twinkle 2s infinite; filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8)); }
+        .sparkle-1 { width: 4px; height: 4px; top: 16px; right: 8px; animation-delay: 0s; }
+        .sparkle-2 { width: 3px; height: 3px; top: 28px; right: 12px; animation-delay: 0.5s; }
+        .logo-text { font-family: 'Quicksand', sans-serif; font-weight: 600; font-size: 28px; line-height: 1; background: linear-gradient(135deg, var(--text-light) 0%, #E8F4FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1); letter-spacing: 0.5px; }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(35deg); } 50% { transform: translateY(-3px) rotate(35deg); } }
+        
+        /* Navigation Styling - Same as About page */
+        .main-nav .desktop-nav { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 30px; }
+        .main-nav .desktop-nav li { position: relative; }
+        .main-nav .desktop-nav a { text-decoration: none; color: var(--text-light); font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 500; padding: 10px 0; display: block; transition: color 0.3s ease, font-weight 0.3s ease; position: relative; }
+        .main-nav .desktop-nav a:hover { color: var(--accent-gold-start); font-weight: 600; }
+        .main-nav .desktop-nav a::after { content: ''; position: absolute; left: 0; bottom: 5px; width: 0%; height: 2px; background-color: var(--accent-gold-start); transition: width 0.3s ease; }
+        .main-nav .desktop-nav a:hover::after { width: 100%; }
+        .main-nav .dropdown-menu { display: block; position: absolute; top: calc(100% + 5px); left: 0; background: var(--light-green-hover); list-style: none; padding: 8px 0; margin: 0; min-width: 200px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); z-index: 1000; border-radius: 8px; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .main-nav .has-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .main-nav .dropdown-menu a { padding: 12px 20px; white-space: nowrap; font-size: 15px; color: var(--text-light); transition: background-color 0.3s ease, color 0.3s ease; font-weight: 400; }
+        .main-nav .dropdown-menu a:hover { background-color: rgba(255, 255, 255, 0.15); color: var(--accent-gold-start); }
+        .dropdown-icon { margin-left: 8px; font-size: 10px; vertical-align: middle; transition: transform 0.3s ease; }
+        .main-nav .has-dropdown:hover .dropdown-icon { transform: rotate(180deg); }
+        .btn-get-started { background: linear-gradient(135deg, var(--accent-gold-start) 0%, var(--accent-gold-end) 100%); color: var(--text-dark); font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; border: none; border-radius: 22px; margin-left: 25px; padding: 11px 24px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 10px var(--button-shadow-color); letter-spacing: 0.5px; position: relative; overflow: hidden; }
+        .btn-get-started::before { content: ''; position: absolute; top: 2px; left: 2px; right: 2px; bottom: 2px; border-radius: 20px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); z-index: 1; }
+        .btn-get-started:hover { background: linear-gradient(135deg, #FFDD66 0%, #F9D060 100%); transform: translateY(-3px); box-shadow: 0 6px 15px var(--button-shadow-color), inset 0 1px 4px rgba(0, 0, 0, 0.15); }
+        .hamburger-menu { display: none; flex-direction: column; justify-content: space-between; cursor: pointer; width: 28px; height: 20px; transition: all 0.3s ease; position: relative; z-index: 1001; }
+        .hamburger-menu span { height: 2px; width: 100%; background-color: var(--text-light); border-radius: 1px; transition: all 0.3s ease; }
+        .hamburger-menu.is-active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .hamburger-menu.is-active span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
+        .hamburger-menu.is-active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+        .main-nav .mobile-nav { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--primary-green); list-style: none; margin: 0; padding: 0; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15); z-index: 998; align-items: flex-start; max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
+        .main-nav .mobile-nav.is-open { max-height: 600px; }
+        .main-nav .mobile-nav li { width: 100%; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .main-nav .mobile-nav li:last-of-type { border-bottom: none; }
+        .main-nav .mobile-nav a { padding: 16px 20px; font-size: 16px; font-weight: 600; display: block; color: var(--text-light); text-decoration: none; transition: background-color 0.3s ease, color 0.3s ease; }
+        .main-nav .mobile-nav a:hover { background-color: rgba(255, 255, 255, 0.1); color: var(--accent-gold-start); }
+        .main-nav .mobile-nav .has-dropdown>a .dropdown-icon { float: right; line-height: 1; transition: transform 0.3s ease; }
+        .main-nav .mobile-nav .has-dropdown>a.is-active .dropdown-icon { transform: rotate(180deg); }
+        .main-nav .mobile-nav .dropdown-menu { position: static; background-color: rgba(0, 0, 0, 0.15); width: 100%; box-shadow: none; padding: 0; margin: 0; border-top: 1px solid rgba(255, 255, 255, 0.05); max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; border-radius: 0; }
+        .main-nav .mobile-nav .dropdown-menu.is-open { max-height: 300px; }
+        .main-nav .mobile-nav .dropdown-menu a { padding-left: 40px; font-size: 15px; font-weight: 500; background-color: rgba(0, 0, 0, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+        .main-nav .mobile-nav .btn-mobile { width: calc(100% - 40px); margin: 20px 20px; text-align: center; padding: 12px 20px; box-sizing: border-box; background: linear-gradient(135deg, var(--accent-gold-start) 0%, var(--accent-gold-end) 100%); color: var(--text-dark); box-shadow: 0 3px 8px var(--button-shadow-color); border-radius: 22px; font-weight: 700; font-size: 15px; position: relative; overflow: hidden; }
+        .main-nav .mobile-nav .btn-mobile::before { content: ''; position: absolute; top: 2px; left: 2px; right: 2px; bottom: 2px; border-radius: 20px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); z-index: 1; }
+        .main-nav .mobile-nav .btn-mobile:hover { background: linear-gradient(135deg, #FFDD66 0%, #F9D060 100%); transform: translateY(-2px); box-shadow: 0 5px 12px var(--button-shadow-color); }
+        
+        .main-content { flex: 1; }
+
+        /* Footer Styling - Same as About page */
+        .site-footer { background-color: #264D42; color: var(--text-secondary); padding: 60px 0 40px 0; font-size: 14px; }
+        .footer-container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+        .footer-top { text-align: center; margin-bottom: 60px; }
+        .footer-logo-container { display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
+        .footer-logo { text-decoration: none; color: var(--text-light); display: flex; align-items: center; padding: 0; letter-spacing: 0.5px; }
+        .footer-logo-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-right: 12px; flex-shrink: 0; position: relative; }
+        .footer-book-shape { width: 36px; height: 44px; background: linear-gradient(135deg, var(--fresh-green-light) 0%, var(--fresh-green-medium) 100%); border-radius: 6px 10px 10px 6px; position: relative; box-shadow: 0 3px 8px rgba(110, 190, 90, 0.3); }
+        .footer-book-spine { width: 6px; height: 44px; background: linear-gradient(135deg, var(--fresh-green-dark) 0%, #008050 100%); position: absolute; left: 0; border-radius: 6px 0 0 6px; }
+        .footer-logo-star { position: absolute; width: 0; height: 0; border-right: 8px solid transparent; border-bottom: 6px solid var(--golden-yellow); border-left: 8px solid transparent; transform: rotate(35deg); top: 8px; left: 14px; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.5)); }
+        .footer-logo-star:before, .footer-logo-star:after { content: ''; position: absolute; width: 0; height: 0; border-right: 8px solid transparent; border-bottom: 6px solid var(--golden-yellow); border-left: 8px solid transparent; top: -3px; left: -8px; }
+        .footer-logo-star:before { transform: rotate(-70deg); }
+        .footer-logo-star:after { transform: rotate(70deg); }
+        .footer-sparkle { position: absolute; background: #fff; border-radius: 50%; animation: twinkle 2s infinite; filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8)); }
+        .footer-sparkle-1 { width: 4px; height: 4px; top: 16px; right: 8px; animation-delay: 0s; }
+        .footer-sparkle-2 { width: 3px; height: 3px; top: 28px; right: 12px; animation-delay: 0.5s; }
+        .footer-logo-text { font-family: 'Quicksand', sans-serif; font-weight: 600; font-size: 28px; line-height: 1; background: linear-gradient(135deg, var(--text-light) 0%, #E8F4FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1); letter-spacing: 0.5px; }
+        .footer-name { font-family: 'Quicksand', sans-serif; font-size: 36px; font-weight: 400; color: var(--text-primary); margin: 0 0 50px 0; }
+        .footer-nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 15px 35px; }
+        .footer-nav a { color: var(--text-primary); text-decoration: none; font-size: 16px; font-weight: 500; letter-spacing: 0.5px; transition: color 0.3s ease; }
+        .footer-nav a:hover { color: var(--hover-color); }
+        .footer-divider { border: 0; height: 1px; background-color: rgba(255, 255, 255, 0.1); margin: 0; }
+        .footer-bottom { padding-top: 35px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-info { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+        .footer-info a { color: var(--text-primary); text-decoration: underline; }
+        .footer-info a:hover { text-decoration: none; }
+        .social-icons a { display: inline-flex; justify-content: center; align-items: center; width: 38px; height: 38px; background-color: transparent; border: 1px solid rgba(255, 255, 255, 0.25); color: var(--text-primary); text-decoration: none; font-size: 16px; transition: background-color 0.3s ease, border-color 0.3s ease; }
+        .social-icons a:hover { background-color: rgba(255, 255, 255, 0.1); border-color: var(--text-primary); }
+        .scroll-to-top { position: fixed; bottom: 30px; right: 30px; width: 45px; height: 45px; background-color: var(--footer-bg); color: var(--text-primary); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; text-decoration: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); z-index: 1000; opacity: 0; visibility: hidden; transform: translateY(20px); transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease, box-shadow 0.3s ease; }
+        .scroll-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .scroll-to-top:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); }
+
+        /* 
+        ====================================================================
+        ============== BOOKS PAGE SPECIFIC STYLES ==========================
+        ====================================================================
+        */
+
+        /* Hero Banner - Matching About page exactly */
+        .books-hero-banner {
+            position: relative;
+            background-color: var(--color-hero-background);
+            color: var(--color-white);
+            text-align: center;
+            padding: 120px 20px 180px;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .stars-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                radial-gradient(1px 1px at 90px 40px, #eee, transparent),
+                radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+                radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: move-stars-bg 200s linear infinite;
+            opacity: 0.4;
+        }
+
+        .stars-md {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(3px 3px at 50px 100px, #fff, transparent),
+                radial-gradient(2px 2px at 120px 150px, #fff, transparent),
+                radial-gradient(3px 3px at 180px 50px, #fff, transparent),
+                radial-gradient(2px 2px at 250px 120px, #fff, transparent),
+                radial-gradient(3px 3px at 320px 80px, #fff, transparent);
+            background-repeat: repeat;
+            background-size: 400px 200px;
+            animation: move-stars-md 120s linear infinite;
+            opacity: 0.6;
+        }
+
+        .stars-lg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(4px 4px at 100px 50px, #fff, transparent),
+                radial-gradient(4px 4px at 200px 150px, #fff, transparent),
+                radial-gradient(4px 4px at 300px 100px, #fff, transparent),
+                radial-gradient(4px 4px at 400px 70px, #fff, transparent),
+                radial-gradient(4px 4px at 500px 130px, #fff, transparent);
+            background-repeat: repeat;
+            background-size: 600px 300px;
+            animation: move-stars-lg 80s linear infinite;
+            opacity: 0.8;
+        }
+
+        .twinkling-stars, .shooting-stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, white 100%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: shooting-star 8s infinite linear;
+        }
+
+        @keyframes move-stars-bg {
+            from { background-position: 0 0; }
+            to { background-position: -2000px 1000px; }
+        }
+
+        @keyframes move-stars-md {
+            from { background-position: 0 0; }
+            to { background-position: -4000px 2000px; }
+        }
+
+        @keyframes move-stars-lg {
+            from { background-position: 0 0; }
+            to { background-position: -6000px 3000px; }
+        }
+
+        @keyframes shooting-star {
+            0% { opacity: 0; transform: translateX(0) translateY(0) rotate(45deg); }
+            5% { opacity: 1; }
+            10% { opacity: 0; transform: translateX(500px) translateY(500px) rotate(45deg); }
+            100% { opacity: 0; transform: translateX(500px) translateY(500px) rotate(45deg); }
+        }
+
+        .books-hero-banner h1 {
+            font-family: 'Kalam', cursive;
+            font-size: 90px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0px 0px 10px rgba(0, 0, 0, 0.25);
+            text-transform: capitalize;
+            z-index: 5;
+        }
+
+        .books-hero-banner .wave-divider {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .books-hero-banner .wave-divider.bottom {
+            bottom: -1px;
+        }
+
+        .books-hero-banner .wave-divider svg {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            fill: var(--color-white);
+        }
+
+        /* Book Slider Section */
+        .book-slider-section {
+            padding: 100px 0;
+            background-color: var(--soft-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-slider-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 60px;
+        }
+
+        .book-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            padding: 60px 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .book-cover {
+            width: 280px;
+            height: 380px;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .book-cover:hover {
+            transform: translateY(-10px);
+        }
+
+        .book-title {
+            font-family: 'Kalam', cursive;
+            font-size: 36px;
+            color: var(--book-teal);
+            margin-bottom: 15px;
+        }
+
+        .book-description {
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-bottom: 25px;
+        }
+
+        .book-themes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .theme-tag {
+            background-color: var(--book-gold);
+            color: var(--text-dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--book-teal);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .slider-nav:hover {
+            background-color: var(--book-teal-light);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-nav.prev {
+            left: 0;
+        }
+
+        .slider-nav.next {
+            right: 0;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--neutral-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: var(--book-teal);
+            transform: scale(1.2);
+        }
+
+        /* Book Details Sections */
+        .book-details-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .book-details-section:nth-child(odd) {
+            background-color: white;
+        }
+
+        .book-details-section:nth-child(even) {
+            background-color: var(--soft-white);
+        }
+
+        .book-details-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .book-details-container.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .book-details-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .book-details-cover {
+            width: 320px;
+            height: 440px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: transform 0.5s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .book-details-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .book-details-cover:hover {
+            transform: translateY(-15px) rotate(3deg);
+        }
+
+        .book-details-content {
+            flex: 1;
+        }
+
+        .book-details-title {
+            font-family: 'Kalam', cursive;
+            font-size: 42px;
+            color: var(--book-teal);
+            margin-bottom: 20px;
+        }
+
+        .book-details-subtitle {
+            font-size: 20px;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .book-details-text {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .book-cta {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-gold-start) 0%, var(--accent-gold-end) 100%);
+            color: var(--text-dark);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            padding: 14px 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px var(--button-shadow-color);
+            text-decoration: none;
+        }
+
+        .book-cta:hover {
+            background: linear-gradient(135deg, #FFDD66 0%, #F9D060 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--button-shadow-color);
+        }
+
+        /* Floating Elements - Matching About page exactly */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 8;
+        }
+
+        .floating-star {
+            position: absolute;
+            background-color: var(--text-light);
+            opacity: 0;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: float 15s infinite ease-in-out, twinkle 4s infinite ease-in-out alternate;
+        }
+
+        .floating-star:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+
+        .floating-star:nth-child(2) {
+            top: 30%;
+            left: 80%;
+            width: 15px;
+            height: 15px;
+            animation-delay: 2s;
+            animation-duration: 16s;
+        }
+
+        .floating-star:nth-child(3) {
+            top: 60%;
+            left: 15%;
+            width: 25px;
+            height: 25px;
+            animation-delay: 4s;
+            animation-duration: 20s;
+        }
+
+        .floating-star:nth-child(4) {
+            top: 85%;
+            left: 90%;
+            width: 18px;
+            height: 18px;
+            animation-delay: 6s;
+            animation-duration: 17s;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* 
+        ====================================================================
+        ================= RESPONSIVE STYLES ================================
+        ====================================================================
+        */
+
+        @media (max-width: 1024px) {
+            .books-hero-banner h1 { font-size: 75px; }
+            .book-details-container { flex-direction: column; gap: 40px; }
+            .book-details-container.reverse { flex-direction: column; }
+            .book-details-content { text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav .desktop-nav { display: none; }
+            .hamburger-menu { display: flex; }
+            .books-hero-banner { padding: 100px 20px 120px; min-height: 350px; }
+            .books-hero-banner h1 { font-size: 60px; }
+            .books-hero-banner .wave-divider { height: 50px; }
+            .book-slider-container { padding: 0 40px; }
+            .slide { padding: 40px 20px; }
+            .book-cover { width: 220px; height: 300px; }
+            .book-title { font-size: 28px; }
+            .book-description { font-size: 16px; }
+            .book-details-title { font-size: 32px; }
+            .book-details-text { font-size: 16px; }
+            .book-details-cover { width: 260px; height: 360px; }
+            .slider-nav { width: 40px; height: 40px; }
+            .floating-star:nth-child(2n) { display: none; }
+            .arrow{display: none;}
+        }
+
+        @media (max-width: 480px) {
+            .books-hero-banner h1 { font-size: 48px; }
+            .book-slider-container { padding: 0 20px; }
+            .book-cover { width: 180px; height: 250px; }
+            .book-title { font-size: 24px; }
+            .book-details-title { font-size: 28px; }
+            .book-details-cover { width: 220px; height: 300px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER SECTION -->
+    <header class="main-header">
+        <div class="container">
+            <a href="home.html" class="logo">
+                <div class="logo-icon">
+                    <div class="book-shape"><div class="book-spine"></div><div class="logo-star"></div></div>
+                    <div class="sparkle sparkle-1"></div><div class="sparkle sparkle-2"></div>
+                </div>
+                <span class="logo-text">Beverley</span>
+            </a>
+            <nav class="main-nav">
+                <ul class="nav-list desktop-nav">
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Books</a></li>
+                    <li class="has-dropdown">
+                        <a href="#">Explore <span class="dropdown-icon">&#9662;</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Fun Activities</a></li>
+                            <li><a href="#">Meet The Characters</a></li>
+                            <li><a href="#">Questions and Activities</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <button class="btn-get-started">Get Started</button>
+                </ul>
+                <div class="hamburger-menu"><span></span><span></span><span></span></div>
+                <ul class="nav-list mobile-nav">
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Books</a></li>
+                    <li class="has-dropdown">
+                        <a href="#">Explore <span class="dropdown-icon">&#9662;</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Fun Activities</a></li>
+                            <li><a href="#">Meet The Characters</a></li>
+                            <li><a href="#">Questions and Activities</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#" class="btn-mobile">Get Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT SECTION -->
+    <main class="main-content">
+        <!-- HERO BANNER SECTION - Matching About page exactly -->
+        <header class="books-hero-banner">
+            <div class="stars-container">
+                <div class="stars-bg"></div>
+                <div class="stars-md"></div>
+                <div class="stars-lg"></div>
+                <div class="twinkling-stars" id="twinklingStars"></div>
+                <div class="shooting-stars" id="shootingStars"></div>
+            </div>
+            <h1>My Books</h1>
+            <div class="wave-divider bottom">
+                <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+                    <path d="M0,40c0,0 120.077,-38.076 250,-38c129.923,0.076 345.105,78 500,78c154.895,0 250,-30 250,-30l0,50l-1000,0l0,-60Z"></path>
+                    <path d="M0,40c0,0 120.077,-38.076 250,-38c129.923,0.076 345.105,73 500,73c154.895,0 250,-45 250,-45l0,70l-1000,0l0,-60Z" style="opacity: 0.4"></path>
+                    <path d="M0,40c0,0 120.077,-38.076 250,-38c129.923,0.076 345.105,68 500,68c154.895,0 250,-65 250,-65l0,95l-1000,0l0,-60Z" style="opacity: 0.4"></path>
+                </svg>
+            </div>
+        </header>
+
+        <!-- BOOK SLIDER SECTION -->
+        <section class="book-slider-section">
+            <div class="floating-elements">
+                <span class="floating-star"></span>
+                <span class="floating-star"></span>
+                <span class="floating-star"></span>
+                <span class="floating-star"></span>
+                <span class="floating-star"></span>
+                <span class="floating-star"></span>
+            </div>
+            <div class="book-slider-container">
+                <div class="book-slider">
+                    <div class="slider-track">
+                        <!-- Slide 1: I Want to Fly! -->
+                        <div class="slide">
+                            <div class="book-cover"><img src="./images/book (2).png" alt="I Want to Fly! Book Cover"></div>
+                            <h2 class="book-title">I Want to Fly!</h2>
+                            <p class="book-description">A heartwarming tale that inspires children to chase their dreams fearlessly. It's a story of courage, imagination, and the belief that no dream is too big if you truly dare to fly.</p>
+                            <div class="book-themes">
+                                <span class="theme-tag">Dreams</span>
+                                <span class="theme-tag">Courage</span>
+                                <span class="theme-tag">Imagination</span>
+                                <span class="theme-tag">Self-Belief</span>
+                            </div>
+                            <a href="#" class="book-cta">Learn More</a>
+                        </div>
+                        
+                        <!-- Slide 2: Terence the Tadpole -->
+                        <div class="slide">
+                            <div class="book-cover"><img src="./images/book (3).png" alt="Terence the Tadpole Book Cover"></div>
+                            <h2 class="book-title">Terence the Tadpole</h2>
+                            <p class="book-description">An uplifting story about growth and transformation. Follow Terence as he learns that change can be beautiful — and that every ending leads to a wonderful new beginning.</p>
+                            <div class="book-themes">
+                                <span class="theme-tag">Growth</span>
+                                <span class="theme-tag">Transformation</span>
+                                <span class="theme-tag">Change</span>
+                                <span class="theme-tag">New Beginnings</span>
+                            </div>
+                            <a href="#" class="book-cta">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="arrow">
+                <button class="slider-nav prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-nav next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                </div>
+                
+                <div class="slider-dots">
+                    <div class="dot active" data-slide="0"></div>
+                    <div class="dot" data-slide="1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOK 1 DETAILS SECTION -->
+        <section class="book-details-section">
+            <div class="floating-elements">
+                <span class="floating-star"></span>
+                <span class="floating-star"></span>
+                <span class="floating-star"></span>
+            </div>
+            <div class="container">
+                <div class="book-details-container">
+                    <div class="book-details-image">
+                        <div class="book-details-cover"><img src="./images/1.png" alt="I Want to Fly! Detailed View"></div>
+                    </div>
+                    <div class="book-details-content">
+                        <h2 class="book-details-title">I Want to Fly!</h2>
+                        <h3 class="book-details-subtitle">A Story About Dreams and Self-Belief</h3>
+                        <p class="book-details-text">
+                            "I Want to Fly!" is a heartwarming tale that inspires children to chase their dreams fearlessly. Through beautiful illustrations and a captivating narrative, this story teaches young readers about courage, imagination, and the belief that no dream is too big if you truly dare to fly.
+                        </p>
+                        <p class="book-details-text">
+                            Follow our young protagonist as they discover the power of self-belief and learn that the sky is not the limit when you have the courage to spread your wings. This book encourages children to embrace their unique aspirations and understand that with determination and faith in themselves, they can achieve anything.
+                        </p>
+                        <a href="#" class="book-cta">Get This Book</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOK 2 DETAILS SECTION -->
+        <section class="book-details-section">
+            <div class="floating-elements">
+                <span class="floating-star"></span>
+                <span class="floating-star"></span>
+                <span class="floating-star"></span>
+            </div>
+            <div class="container">
+                <div class="book-details-container reverse">
+                    <div class="book-details-image">
+                        <div class="book-details-cover"><img src="./images/5.jpg" alt="Terence the Tadpole Detailed View"></div>
+                    </div>
+                    <div class="book-details-content">
+                        <h2 class="book-details-title">Terence the Tadpole</h2>
+                        <h3 class="book-details-subtitle">A Story About Transition</h3>
+                        <p class="book-details-text">
+                            "Terence the Tadpole" is an uplifting story about growth and transformation. Join Terence as he navigates the changes happening in his life, learning that transformation can be beautiful and that every ending leads to a wonderful new beginning.
+                        </p>
+                        <p class="book-details-text">
+                            Through Terence's journey, children learn to embrace change with curiosity and courage. This gentle story helps young readers understand that growth is a natural part of life and that sometimes the most beautiful transformations happen when we least expect them.
+                        </p>
+                        <a href="#" class="book-cta">Get This Book</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-logo-container">
+                    <a href="/" class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <div class="footer-book-shape">
+                                <div class="footer-book-spine"></div>
+                                <div class="footer-logo-star"></div>
+                            </div>
+                            <div class="footer-sparkle footer-sparkle-1"></div>
+                            <div class="footer-sparkle footer-sparkle-2"></div>
+                        </div>
+                    </a>
+                </div>
+                <h2 class="footer-name">Beverley</h2>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="#">Explore</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <div class="footer-info">
+                    <p>&copy; 2025, Beverley. All rights reserved. <a href="#">Privacy Policy</a></p>
+                    <p>Built with love for children's stories and adventures</p>
+                </div>
+                <div class="footer-right">
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Amazon"><i class="fab fa-amazon"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <a href="#" class="scroll-to-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Star animation functions from About page
+            function createTwinklingStars() {
+                const container = document.getElementById('twinklingStars');
+                if (!container) return;
+                for (let i = 0; i < 30; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('twinkle');
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.width = `${Math.random() * 3 + 1}px`;
+                    star.style.height = star.style.width;
+                    star.style.animationDelay = `${Math.random() * 5}s`;
+                    container.appendChild(star);
+                }
+            }
+
+            function createShootingStars() {
+                const container = document.getElementById('shootingStars');
+                if (!container) return;
+                for (let i = 0; i < 5; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('shooting-star');
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.animationDelay = `${Math.random() * 8}s`;
+                    container.appendChild(star);
+                }
+            }
+
+            // Initialize star animations
+            createTwinklingStars();
+            createShootingStars();
+
+            // Book Slider Functionality
+            const sliderTrack = document.querySelector('.slider-track');
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            const prevBtn = document.querySelector('.slider-nav.prev');
+            const nextBtn = document.querySelector('.slider-nav.next');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            // Function to update slider position
+            function updateSlider() {
+                sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update active dot
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+            
+            // Next slide
+            nextBtn.addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlider();
+            });
+            
+            // Previous slide
+            prevBtn.addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateSlider();
+            });
+            
+            // Dot navigation
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateSlider();
+                });
+            });
+            
+            // Auto-advance slides (optional)
+            let slideInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlider();
+            }, 5000);
+            
+            // Pause auto-advance on hover
+            const slider = document.querySelector('.book-slider');
+            slider.addEventListener('mouseenter', () => {
+                clearInterval(slideInterval);
+            });
+            
+            slider.addEventListener('mouseleave', () => {
+                slideInterval = setInterval(() => {
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                    updateSlider();
+                }, 5000);
+            });
+            
+            // Scroll to top functionality
+            const scrollToTopBtn = document.querySelector('.scroll-to-top');
+            const handleScroll = () => {
+                if (window.scrollY > 200) {
+                    scrollToTopBtn.classList.add('visible');
+                } else {
+                    scrollToTopBtn.classList.remove('visible');
+                }
+            };
+            window.addEventListener('scroll', handleScroll);
+            scrollToTopBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Mobile navigation functionality
+            const hamburger = document.querySelector('.hamburger-menu');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const dropdownToggles = document.querySelectorAll('.mobile-nav .has-dropdown > a');
+            
+            function updateMobileNavHeight() {
+                if (mobileNav.classList.contains('is-open')) {
+                    let totalHeight = 0;
+                    mobileNav.querySelectorAll('li').forEach(item => {
+                        totalHeight += item.offsetHeight;
+                        const subMenu = item.querySelector('.dropdown-menu');
+                        if (subMenu && subMenu.classList.contains('is-open')) {
+                            totalHeight += subMenu.scrollHeight;
+                        }
+                    });
+                    mobileNav.style.maxHeight = (totalHeight + 20) + 'px';
+                } else {
+                    mobileNav.style.maxHeight = '0';
+                }
+            }
+            
+            hamburger.addEventListener('click', function () {
+                if (mobileNav.classList.contains('is-open')) {
+                    mobileNav.classList.remove('is-open');
+                    hamburger.classList.remove('is-active');
+                    mobileNav.style.maxHeight = '0';
+                    dropdownToggles.forEach(toggle => {
+                        toggle.classList.remove('is-active');
+                        const dropdownMenu = toggle.nextElementSibling;
+                        if (dropdownMenu && dropdownMenu.classList.contains('dropdown-menu')) {
+                            dropdownMenu.classList.remove('is-open');
+                            dropdownMenu.style.maxHeight = '0';
+                        }
+                    });
+                } else {
+                    mobileNav.classList.add('is-open');
+                    hamburger.classList.add('is-active');
+                    setTimeout(updateMobileNavHeight, 10);
+                }
+            });
+            
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const dropdownMenu = this.nextElementSibling;
+                    if (dropdownMenu && dropdownMenu.classList.contains('dropdown-menu')) {
+                        const wasOpen = dropdownMenu.classList.contains('is-open');
+                        dropdownToggles.forEach(otherToggle => {
+                            if (otherToggle !== this) {
+                                otherToggle.classList.remove('is-active');
+                                const otherDropdownMenu = otherToggle.nextElementSibling;
+                                if (otherDropdownMenu && otherDropdownMenu.classList.contains('dropdown-menu')) {
+                                    otherDropdownMenu.classList.remove('is-open');
+                                    otherDropdownMenu.style.maxHeight = '0';
+                                }
+                            }
+                        });
+                        dropdownMenu.classList.toggle('is-open', !wasOpen);
+                        this.classList.toggle('is-active', !wasOpen);
+                        if (!wasOpen) {
+                            dropdownMenu.style.maxHeight = dropdownMenu.scrollHeight + 'px';
+                        } else {
+                            dropdownMenu.style.maxHeight = '0';
+                        }
+                        setTimeout(updateMobileNavHeight, 10);
+                    }
+                });
+            });
+            
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    if (window.innerWidth > 768) {
+                        if (mobileNav.classList.contains('is-open')) {
+                            mobileNav.classList.remove('is-open');
+                            mobileNav.style.maxHeight = '0';
+                        }
+                        if (hamburger.classList.contains('is-active')) {
+                            hamburger.classList.remove('is-active');
+                        }
+                        dropdownToggles.forEach(toggle => {
+                            toggle.classList.remove('is-active');
+                            const dropdownMenu = toggle.nextElementSibling;
+                            if (dropdownMenu && dropdownMenu.classList.contains('dropdown-menu')) {
+                                dropdownMenu.classList.remove('is-open');
+                                dropdownMenu.style.maxHeight = '0';
+                            }
+                        });
+                    } else {
+                        if (mobileNav.classList.contains('is-open')) {
+                            updateMobileNavHeight();
+                        }
+                    }
+                }, 100);
+            });
+        });
+    </script>
+</body>
+
+</html>
